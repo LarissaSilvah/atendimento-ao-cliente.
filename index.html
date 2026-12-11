@@ -1,938 +1,251 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="h-full bg-slate-950 text-slate-100">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masterclass: Atendimento B2B & Gestão de Contas Corporativas</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                        },
-                        accent: {
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .gradient-text {
-            background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .glass-card-hover {
-            transition: all 0.3s ease;
-        }
-        .glass-card-hover:hover {
-            border-color: rgba(59, 130, 246, 0.4);
-            transform: translateY(-2px);
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masterclass de atendimento B2B</title>
+<meta name="claude:search" content="Treinamento interativo de atendimento e gestão de contas corporativas B2B com seis módulos, um simulador de crise em tempo real com prejuízo do cliente em reais, calculadora de retenção e certificado. Visual limpo, tema claro e escuro. Parecido com um curso online ou um simulador de customer success.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#0f1a2b;--mut:#5d6b80;--line:#e3e7ee;--acc:#2f3df0;--acc-s:#eceefe;--ok:#0f8a5f;--ok-s:#e4f5ee;--bad:#d93a22;--bad-s:#fdeceA;--warn:#b7791f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#121b2d;--ink:#eef2f8;--mut:#93a1b8;--line:#25314a;--acc:#7b86ff;--acc-s:#1a2250;--ok:#37c690;--ok-s:#0e2b25;--bad:#ff6a50;--bad-s:#33171a;--warn:#e0a94a}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#121b2d;--ink:#eef2f8;--mut:#93a1b8;--line:#25314a;--acc:#7b86ff;--acc-s:#1a2250;--ok:#37c690;--ok-s:#0e2b25;--bad:#ff6a50;--bad-s:#33171a;--warn:#e0a94a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;letter-spacing:-.02em;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-columns:260px 1fr;max-width:1180px;margin:0 auto;min-height:100vh}
+aside{padding:28px 20px;position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:24px}
+.brand{font:700 20px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.brand small{display:block;font:400 13px "Instrument Sans";color:var(--mut);letter-spacing:0;margin-top:4px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;color:var(--mut);font-size:14.5px;font-weight:500}
+nav button i{font:normal 600 12px "Instrument Sans";width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
+nav button:hover{background:var(--card);color:var(--ink)}
+nav button[aria-current=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+nav button[aria-current=true] i{border-color:var(--acc);color:var(--acc)}
+nav button.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.prog{margin-top:auto;font-size:13px;color:var(--mut)}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+main{padding:48px 40px 96px;max-width:820px}
+.mod{display:none}.mod.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:14px;max-width:18ch}
+.lead{color:var(--mut);font-size:18px;max-width:58ch;margin-bottom:36px}
+h3{font-size:20px;margin-bottom:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.stack>*+*{margin-top:20px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.rule:last-of-type{border-bottom:1px solid var(--line)}
+.rule p{color:var(--mut)}
+.q{font-size:14px;padding:8px 12px;border-radius:8px;margin-top:8px}
+.q.n{background:var(--bad-s);color:var(--bad)}.q.y{background:var(--ok-s);color:var(--ok)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;font-size:15px}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:var(--acc-s)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:600;font-size:15px}
+.btn:hover{filter:brightness(1.1)}.btn.g{background:none;color:var(--ink);border:1px solid var(--line)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:10px;font-size:15px;display:none}
+.fb.show{display:block}.fb.y{background:var(--ok-s);color:var(--ok)}.fb.n{background:var(--bad-s);color:var(--bad)}
+.next{display:flex;justify-content:flex-end;margin-top:40px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.seg button{background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500;color:var(--mut)}
+.seg button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane dl{display:grid;grid-template-columns:130px 1fr;gap:14px 20px}
+.pane dt{font-weight:600;font-size:14px;color:var(--mut)}
+.ex{margin-top:18px;padding:14px 16px;border-left:3px solid var(--acc);background:var(--acc-s);border-radius:0 10px 10px 0;font-size:15px}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cmp>div{padding:18px;border-radius:12px;font-size:15px}
+.cmp small{display:block;margin-top:10px;opacity:.8}
+.risk{margin-top:20px;font-size:14px;color:var(--mut)}
+.meter{height:8px;border-radius:8px;background:var(--line);margin-top:8px;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--bad);transition:width .7s,background .7s}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input[type=number],input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.big{font:700 clamp(28px,4vw,40px) "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:6px 0}
+/* WAR ROOM — o único momento escuro e ousado */
+.war{background:#070b14;color:#e8edf7;border-radius:18px;overflow:hidden;border:1px solid #1b2742;--ink:#e8edf7;--mut:#8a98b3;--line:#1f2b46}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #1b2742}
+.hud div{padding:16px 20px;border-right:1px solid #1b2742}.hud div:last-child{border:0}
+.hud span{font-size:12px;color:#8a98b3;display:block}
+.hud b{font:700 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#burn{color:#ff6a50}
+.hbar{height:6px;background:#1b2742;border-radius:6px;margin-top:8px;overflow:hidden}.hbar i{display:block;height:100%;background:#37c690;transition:width .6s,background .6s}
+.who{display:flex;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid #1b2742;font-size:14px}
+.who b{display:block;font-size:15px}.who em{font-style:normal;color:#8a98b3;font-size:13px}
+.live{width:8px;height:8px;border-radius:50%;background:#ff6a50;animation:p 1s infinite;flex:none}
+@keyframes p{50%{opacity:.25}}
+.chat{padding:20px;min-height:230px;max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.m{max-width:84%;padding:12px 16px;border-radius:14px;font-size:15px;line-height:1.5}
+.m.c{background:#1a2338;align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:#2f3df0;align-self:flex-end;border-bottom-right-radius:4px}
+.m.s{align-self:center;background:none;color:#8a98b3;font-size:13px;text-align:center}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#8a98b3;animation:p .9s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.tbar{height:3px;background:#1b2742}.tbar i{display:block;height:100%;width:100%;background:#e0a94a}
+.reply{padding:16px 20px 20px;display:grid;gap:8px}
+.reply .opt{background:#0e1627;border-color:#25314a;color:#e8edf7;margin:0}
+.reply .opt:hover{border-color:#7b86ff;background:#121c33}
+.cover{padding:44px 28px;text-align:center}
+.cover h3{font-size:28px;max-width:24ch;margin:0 auto 12px}.cover p{color:#8a98b3;max-width:50ch;margin:0 auto 24px}
+.res{padding:28px 24px}.res table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+.res td{padding:10px 0;border-bottom:1px solid #1f2b46}.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+/* certificado */
+.cert{display:none;margin-top:28px;padding:44px 32px;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--card);outline:6px solid var(--card);box-shadow:0 0 0 7px var(--line)}
+.cert.show{display:block}.cert h4{font:700 34px "Bricolage Grotesque";letter-spacing:-.02em;margin:10px 0;color:var(--acc)}
+.cert ul{text-align:left;max-width:520px;margin:24px auto 0;padding:0;list-style:none}
+.cert li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.cert li input{accent-color:var(--acc);width:18px;height:18px;margin-top:3px}
+.tg{position:fixed;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:5;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:20px 16px 0}nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}nav button{white-space:nowrap;flex:none}nav button span{display:none}nav button[aria-current=true] span{display:inline}.prog{display:none}main{padding:28px 16px 72px}.rule,.cmp,.grid3{grid-template-columns:1fr}.pane dl{grid-template-columns:1fr;gap:4px}.hud b{font-size:20px}.hud div{padding:12px}.tg{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="h-full flex flex-col font-sans bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
-
-    <!-- Top Navigation Header -->
-    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-emerald-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-500/20">
-                    <i class="fa-solid fa-building-user"></i>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
-                        EXCELÊNCIA B2B <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-medium border border-blue-500/30">Edição Corporativa</span>
-                    </h1>
-                    <p class="text-xs text-slate-400 hidden sm:block">Atendimento a Clientes de Empresas & Gestão de Contas</p>
-                </div>
-            </div>
-
-            <!-- Progress Tracker -->
-            <div class="flex items-center space-x-4">
-                <div class="hidden md:flex flex-col text-right">
-                    <span class="text-xs font-semibold text-slate-300">Progresso do Treinamento</span>
-                    <span class="text-xs text-blue-400 font-mono" id="progress-percentage">0% Concluído</span>
-                </div>
-                <div class="w-28 sm:w-36 bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700">
-                    <div id="main-progress-bar" class="bg-gradient-to-r from-blue-500 to-emerald-400 h-2.5 rounded-full w-0 transition-all duration-500"></div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <div class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 gap-6">
-
-        <!-- Sidebar / Navigation Tabs -->
-        <aside class="w-full md:w-64 flex-shrink-0">
-            <div class="glass-card rounded-2xl p-4 sticky top-22 space-y-1">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 px-3 py-2">Trilha de Capacitação B2B</p>
-               
-                <button onclick="switchTab('mod-1')" id="tab-btn-mod-1" class="tab-btn w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-3 bg-blue-600/20 text-blue-300 border border-blue-500/30">
-                    <i class="fa-solid fa-briefcase w-5 text-blue-400"></i>
-                    <span>1. Postura Executiva</span>
-                </button>
-
-                <button onclick="switchTab('mod-2')" id="tab-btn-mod-2" class="tab-btn w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
-                    <i class="fa-solid fa-id-card-clip w-5 text-slate-400"></i>
-                    <span>2. Perfis de Decisores</span>
-                </button>
-
-                <button onclick="switchTab('mod-3')" id="tab-btn-mod-3" class="tab-btn w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
-                    <i class="fa-solid fa-comments text-slate-400"></i>
-                    <span>3. Comunicação B2B</span>
-                </button>
-
-                <button onclick="switchTab('mod-4')" id="tab-btn-mod-4" class="tab-btn w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
-                    <i class="fa-solid fa-shield-cat w-5 text-slate-400"></i>
-                    <span>4. Simulação de Crises</span>
-                </button>
-
-                <button onclick="switchTab('mod-5')" id="tab-btn-mod-5" class="tab-btn w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
-                    <i class="fa-solid fa-chart-line w-5 text-slate-400"></i>
-                    <span>5. Retenção & Receita</span>
-                </button>
-
-                <button onclick="switchTab('mod-6')" id="tab-btn-mod-6" class="tab-btn w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
-                    <i class="fa-solid fa-certificate w-5 text-slate-400"></i>
-                    <span>6. Plano de Ação B2B</span>
-                </button>
-
-                <div class="pt-4 border-t border-slate-800/80 mt-4 px-3">
-                    <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800">
-                        <span class="text-xs text-slate-400 block mb-1">Foco de Atuação:</span>
-                        <span class="text-xs font-semibold text-emerald-400 block">Contas Estratégicas & Enterprise</span>
-                        <p class="text-[11px] text-slate-500 mt-1">Gestão proativa de chamados, proteção de contratos e satisfação de empresas parceiras.</p>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Main View Modules Dynamic Container -->
-        <main class="flex-1 min-w-0">
-
-            <!-- TAB 1: POSTURA EXECUTIVA B2B -->
-            <section id="mod-1" class="tab-content space-y-6">
-                <!-- Banner Hero -->
-                <div class="glass-card rounded-2xl p-6 md:p-8 bg-gradient-to-r from-blue-950/60 via-slate-900 to-slate-900 border border-blue-500/20 relative overflow-hidden">
-                    <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-4">
-                        <i class="fa-solid fa-handshake text-xs"></i> Módulo 1 • Fundamentos B2B
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
-                        Atendimento B2B: <span class="gradient-text">Parceria de Negócio, Não Apenas Suporte</span>
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                        Quando uma empresa contrata sua solução, um problema não afeta apenas uma pessoa: afeta operações, metas financeiras e equipes inteiras. Seu papel é atuar como um consultor proativo de solução.
-                    </p>
-                </div>
-
-                <!-- Interactive Cards Framework -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="glass-card rounded-xl p-5 border-l-4 border-l-rose-500 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Entendimento de Impacto</span>
-                            <i class="fa-solid fa-triangle-exclamation text-rose-400"></i>
-                        </div>
-                        <h3 class="font-bold text-white text-base">Impacto na Operação</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Avalie imediatamente quantas pessoas ou processos do cliente foram paralisados. Em B2B, tempo parado é prejuízo financeiro direto.
-                        </p>
-                        <div class="pt-2">
-                            <span class="text-[11px] bg-rose-500/10 text-rose-300 px-2 py-1 rounded border border-rose-500/20 block font-mono">
-                                ❌ EVITE: "Aguarde o prazo padrão do suporte."
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-xl p-5 border-l-4 border-l-amber-500 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Alinhamento de SLA</span>
-                            <i class="fa-solid fa-clock text-amber-400"></i>
-                        </div>
-                        <h3 class="font-bold text-white text-base">Transparência & Status</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Mantenha o cliente informado antes mesmo que ele pergunte. Em contas corporativas, a falta de atualizações gera pânico nos gestores.
-                        </p>
-                        <div class="pt-2">
-                            <span class="text-[11px] bg-amber-500/10 text-amber-300 px-2 py-1 rounded border border-amber-500/20 block font-mono">
-                                ✔️ USE: "Sua solicitação está na engenharia. Retorno em 1h."
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-xl p-5 border-l-4 border-l-emerald-500 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Resolução Definitiva</span>
-                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
-                        </div>
-                        <h3 class="font-bold text-white text-base">Relatório de Causa Raiz</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Grandes empresas precisam saber o que aconteceu e o que foi feito para prevenir que o problema volte a ocorrer.
-                        </p>
-                        <div class="pt-2">
-                            <span class="text-[11px] bg-emerald-500/10 text-emerald-300 px-2 py-1 rounded border border-emerald-500/20 block font-mono">
-                                ✔️ USE: "Tudo resolvido. Segue o resumo do plano corretivo."
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Interactive Exercise inside Mod 1 -->
-                <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
-                            <i class="fa-solid fa-list-check"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-white text-base">Caso Prático: Encerramento de Atendimento Corporativo</h3>
-                            <p class="text-xs text-slate-400">Um diretor de operações te acionou porque o sistema principal da empresa ficou fora do ar por 30 minutos.</p>
-                        </div>
-                    </div>
-
-                    <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 space-y-3">
-                        <p class="text-sm font-medium text-slate-200">Como você deve finalizar o atendimento após normalizar o serviço?</p>
-                       
-                        <div class="space-y-2">
-                            <label class="flex items-start space-x-3 p-3 rounded-lg border border-slate-800 bg-slate-950/50 hover:bg-slate-800/50 cursor-pointer transition">
-                                <input type="radio" name="peakend-q" value="wrong" class="mt-1 text-blue-600 focus:ring-blue-500">
-                                <span class="text-xs text-slate-300">"Tudo voltou ao ar. Pode testar aí de novo e qualquer coisa avisa."</span>
-                            </label>
-
-                            <label class="flex items-start space-x-3 p-3 rounded-lg border border-slate-800 bg-slate-950/50 hover:bg-slate-800/50 cursor-pointer transition">
-                                <input type="radio" name="peakend-q" value="correct" class="mt-1 text-blue-600 focus:ring-blue-500">
-                                <span class="text-xs text-slate-300">"Confirmamos a normalização total do sistema às 14h15. O time de infraestrutura aplicou a correção de segurança necessária e continuaremos monitorando a conta pelas próximas 4 horas. Enviarei o relatório técnico por e-mail."</span>
-                            </label>
-
-                            <label class="flex items-start space-x-3 p-3 rounded-lg border border-slate-800 bg-slate-950/50 hover:bg-slate-800/50 cursor-pointer transition">
-                                <input type="radio" name="peakend-q" value="bad" class="mt-1 text-blue-600 focus:ring-blue-500">
-                                <span class="text-xs text-slate-300">"Foi uma oscilação na nuvem que não depende da gente, mas já resolvemos. Desculpe qualquer inconveniente."</span>
-                            </label>
-                        </div>
-
-                        <button onclick="checkPeakEnd()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-semibold transition">
-                            Validar Resposta
-                        </button>
-
-                        <div id="peakend-feedback" class="hidden p-3 rounded-xl text-xs font-medium"></div>
-                    </div>
-
-                    <div class="flex justify-end pt-2">
-                        <button onclick="markCompleted(1); switchTab('mod-2');" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2">
-                            <span>Concluir Módulo 1 e Avançar</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- TAB 2: PERFIS DE DECISORES B2B -->
-            <section id="mod-2" class="tab-content space-y-6 hidden">
-                <div class="glass-card rounded-2xl p-6 md:p-8 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 border border-emerald-500/20 relative">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-4">
-                        <i class="fa-solid fa-id-card-clip text-xs"></i> Módulo 2 • Mapeamento de Interlocutores
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
-                        Matriz de Perfis: <span class="gradient-text">Quem é Seu Cliente Corporativo?</span>
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                        Em B2B você conversa com papéis diferentes dentro da mesma empresa. Atender um Diretor Executivo exige uma linguagem totalmente diferente de atender um Técnico de TI ou um Gestor Financeiro.
-                    </p>
-                </div>
-
-                <!-- Interactive Selector Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- Profile 1 -->
-                    <div onclick="selectArchetype('diretoria')" class="archetype-card glass-card glass-card-hover rounded-xl p-5 border border-slate-800 cursor-pointer space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-lg">
-                            👔
-                        </div>
-                        <h3 class="font-bold text-white text-base">C-Level / Diretoria</h3>
-                        <p class="text-xs text-slate-400">Sem tempo para detalhes técnicos. Quer saber o impacto no negócio e a solução rápida.</p>
-                        <span class="text-[11px] font-semibold text-red-400 block">Foco: Resumo Executivo & Negócio</span>
-                    </div>
-
-                    <!-- Profile 2 -->
-                    <div onclick="selectArchetype('tecnico')" class="archetype-card glass-card glass-card-hover rounded-xl p-5 border border-slate-800 cursor-pointer space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-lg">
-                            💻
-                        </div>
-                        <h3 class="font-bold text-white text-base">Gestor Técnico / TI</h3>
-                        <p class="text-xs text-slate-400">Exige precisão, registros de log, protocolo de testes e explicação de infraestrutura.</p>
-                        <span class="text-[11px] font-semibold text-blue-400 block">Foco: Dados Técnicos & SLA</span>
-                    </div>
-
-                    <!-- Profile 3 -->
-                    <div onclick="selectArchetype('financeiro')" class="archetype-card glass-card glass-card-hover rounded-xl p-5 border border-slate-800 cursor-pointer space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-lg">
-                            📊
-                        </div>
-                        <h3 class="font-bold text-white text-base">Compras / Financeiro</h3>
-                        <p class="text-xs text-slate-400">Avalia prazos de faturamento, cláusulas contratuais, nota fiscal e custos envolvidos.</p>
-                        <span class="text-[11px] font-semibold text-purple-400 block">Foco: Prazos, Contrato & Custos</span>
-                    </div>
-
-                    <!-- Profile 4 -->
-                    <div onclick="selectArchetype('operacional')" class="archetype-card glass-card glass-card-hover rounded-xl p-5 border border-slate-800 cursor-pointer space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">
-                            ⚙️
-                        </div>
-                        <h3 class="font-bold text-white text-base">Usuário Chave / Operação</h3>
-                        <p class="text-xs text-slate-400">Usa a ferramenta no dia a dia. Precisa de orientação prática e agilidade nas dúvidas.</p>
-                        <span class="text-[11px] font-semibold text-amber-400 block">Foco: Facilidade & Treinamento</span>
-                    </div>
-                </div>
-
-                <!-- Detail Panel for Archetype -->
-                <div id="archetype-detail" class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-                    <div class="flex items-center space-x-3">
-                        <i class="fa-solid fa-circle-info text-blue-400 text-lg"></i>
-                        <h3 class="font-bold text-white text-base" id="arch-title">Clique em um dos perfis corporativos acima para explorar a estratégia</h3>
-                    </div>
-                    <div id="arch-body" class="text-xs sm:text-sm text-slate-300 space-y-2">
-                        Selecione qualquer card para entender a forma correta de conduzir reuniões, enviar e-mails e responder chamados para esse tipo de cliente.
-                    </div>
-                </div>
-
-                <div class="flex justify-end pt-2">
-                    <button onclick="markCompleted(2); switchTab('mod-3');" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2">
-                        <span>Concluir Módulo 2 e Avançar</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </section>
-
-            <!-- TAB 3: COMUNICAÇÃO B2B (LABORATÓRIO) -->
-            <section id="mod-3" class="tab-content space-y-6 hidden">
-                <div class="glass-card rounded-2xl p-6 md:p-8 bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/20">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30 mb-4">
-                        <i class="fa-solid fa-comments text-xs"></i> Módulo 3 • Comunicação Profissional
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
-                        Laboratório de <span class="gradient-text">Respostas Executivas B2B</span>
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                        Respostas burocráticas irritam clientes corporativos. Veja como substituir termos amadores e repassar credibilidade em instantes.
-                    </p>
-                </div>
-
-                <!-- Interactive Phrase Transformer Tool -->
-                <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-6">
-                    <h3 class="font-bold text-white text-base flex items-center gap-2">
-                        <i class="fa-solid fa-sliders text-blue-400"></i> Transformador de Comunicação B2B
-                    </h3>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Toxic Phrases Selector -->
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-400 mb-2">Selecione uma resposta comum no suporte:</label>
-                            <select id="phrase-select" onchange="transformPhrase()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-blue-500">
-                                <option value="1">"O prazo do contrato para isso é de 48 horas úteis."</option>
-                                <option value="2">"Isso é erro de configuração do lado da sua empresa."</option>
-                                <option value="3">"Nosso suporte não cobre essa funcionalidade."</option>
-                                <option value="4">"O sistema caiu geral, tem que esperar voltar."</option>
-                                <option value="5">"Não posso dar nenhum desconto nem compensação."</option>
-                            </select>
-                        </div>
-
-                        <!-- Impact level indicator -->
-                        <div class="flex flex-col justify-center bg-slate-900/80 p-4 rounded-xl border border-slate-800">
-                            <span class="text-xs text-slate-400 block mb-1">Risco de Churn / Insatisfação da Conta:</span>
-                            <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
-                                <div id="friction-bar" class="bg-rose-500 h-3 rounded-full transition-all duration-300 w-4/5"></div>
-                            </div>
-                            <span id="friction-label" class="text-[11px] text-rose-400 font-bold mt-1">Risco Alto (80%) - Desgaste com o Cliente</span>
-                        </div>
-                    </div>
-
-                    <!-- Output Transformation Display -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                        <!-- Old Way -->
-                        <div class="bg-rose-950/30 border border-rose-500/30 rounded-xl p-4 space-y-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400 block flex items-center gap-1">
-                                <i class="fa-solid fa-xmark"></i> Abordagem Burocrática (Passiva)
-                            </span>
-                            <p id="phrase-toxic" class="text-sm text-rose-200 font-mono">"O prazo do contrato para isso é de 48 horas úteis."</p>
-                            <p id="phrase-toxic-reason" class="text-xs text-rose-300/80 italic">Parece descompromisso com a urgência do negócio do cliente.</p>
-                        </div>
-
-                        <!-- New Way -->
-                        <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-4 space-y-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block flex items-center gap-1">
-                                <i class="fa-solid fa-check"></i> Posicionamento Executivo (Ativo)
-                            </span>
-                            <p id="phrase-positive" class="text-sm text-emerald-200 font-mono">"Entendo a urgência para a sua operação. Já direcionei o caso em caráter prioritário para a equipe técnica e trarei o primeiro status às 16h."</p>
-                            <p id="phrase-positive-reason" class="text-xs text-emerald-300/80 italic">Mostra senso de dono, alinha prazos intermediários e tranquiliza o gestor.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex justify-end pt-2">
-                    <button onclick="markCompleted(3); switchTab('mod-4');" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2">
-                        <span>Concluir Módulo 3 e Ir ao Simulador</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </section>
-
-            <!-- TAB 4: SIMULADOR DE CRISES B2B -->
-            <section id="mod-4" class="tab-content space-y-6 hidden">
-                <div class="glass-card rounded-2xl p-6 md:p-8 bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/20">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-4">
-                        <i class="fa-solid fa-shield-cat text-xs"></i> Módulo 4 • Simulador de Decisão
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
-                        Simulador de <span class="gradient-text">Crises em Contas B2B</span>
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                        Enfrente situações reais do dia a dia corporativo. Suas escolhas influenciam diretamente a renovação do contrato e a relação com a conta.
-                    </p>
-                </div>
-
-                <!-- Simulator Engine Frame -->
-                <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-6">
-                    <!-- Simulator Header Metrics Bar -->
-                    <div class="grid grid-cols-3 gap-3 p-4 bg-slate-900 rounded-xl border border-slate-800 text-center">
-                        <div>
-                            <span class="text-[11px] text-slate-400 block font-semibold">CSAT da Conta</span>
-                            <span id="sim-csat" class="text-lg font-bold text-emerald-400">100%</span>
-                        </div>
-                        <div>
-                            <span class="text-[11px] text-slate-400 block font-semibold">NPS Corporativo</span>
-                            <span id="sim-nps" class="text-lg font-bold text-blue-400">10/10</span>
-                        </div>
-                        <div>
-                            <span class="text-[11px] text-slate-400 block font-semibold">Risco de Cancelamento</span>
-                            <span id="sim-churn" class="text-lg font-bold text-slate-400">0%</span>
-                        </div>
-                    </div>
-
-                    <!-- Scenario Box -->
-                    <div id="sim-scenario-box" class="space-y-4">
-                        <!-- Loaded dynamically via JavaScript -->
-                    </div>
-                </div>
-
-                <div class="flex justify-end pt-2">
-                    <button onclick="markCompleted(4); switchTab('mod-5');" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2">
-                        <span>Ir para Calculadora de Retenção</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </section>
-
-            <!-- TAB 5: CALCULADORA DE RETENÇÃO B2B -->
-            <section id="mod-5" class="tab-content space-y-6 hidden">
-                <div class="glass-card rounded-2xl p-6 md:p-8 bg-gradient-to-r from-blue-950/60 via-slate-900 to-slate-900 border border-blue-500/20">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-4">
-                        <i class="fa-solid fa-chart-line text-xs"></i> Módulo 5 • Valor do Cliente B2B
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
-                        O Valor de Retenção de <span class="gradient-text">Uma Conta Corporativa</span>
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                        Em B2B, perder um único cliente pode significar dezenas de milhares de reais a menos no faturamento. Veja quanto o seu atendimento preserva em receita para a empresa.
-                    </p>
-                </div>
-
-                <!-- Calculator Body -->
-                <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Mensalidade da Conta / MRR (R$):</label>
-                            <input type="number" id="calc-ticket" value="3500" oninput="calculateCXImpact()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Contrato Médio (Meses):</label>
-                            <input type="number" id="calc-months" value="24" oninput="calculateCXImpact()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Contas Preservadas por Mês:</label>
-                            <input type="number" id="calc-saved" value="2" oninput="calculateCXImpact()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
-                        </div>
-                    </div>
-
-                    <!-- Calculated Result Boxes -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-800">
-                        <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 space-y-1">
-                            <span class="text-xs text-slate-400 block">LTV (Valor do Contrato no Tempo) por Cliente:</span>
-                            <span id="res-ltv" class="text-2xl font-bold text-emerald-400">R$ 84.000,00</span>
-                            <p class="text-[11px] text-slate-500">Receita total gerada por um contrato corporativo retido.</p>
-                        </div>
-
-                        <div class="p-4 bg-gradient-to-br from-blue-950/50 to-slate-900 rounded-xl border border-blue-500/30 space-y-1">
-                            <span class="text-xs text-blue-300 block">Receita Anual Protegida pelo Atendimento Excelente (ARR):</span>
-                            <span id="res-annual" class="text-2xl font-bold text-blue-400">R$ 2.016.000,00</span>
-                            <p class="text-[11px] text-blue-300/70">O impacto financeiro direto da resolução de chamados na retenção B2B.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex justify-end pt-2">
-                    <button onclick="markCompleted(5); switchTab('mod-6');" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2">
-                        <span>Finalizar e Ver Plano de Ação</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </section>
-
-            <!-- TAB 6: DIAGNÓSTICO & CERTIFICADO B2B -->
-            <section id="mod-6" class="tab-content space-y-6 hidden">
-                <div class="glass-card rounded-2xl p-6 md:p-8 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 border border-emerald-500/20">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-4">
-                        <i class="fa-solid fa-certificate text-xs"></i> Módulo 6 • Conclusão & Certificado
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
-                        Plano de Ação para <span class="gradient-text">Especialistas B2B</span>
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                        Insira seus dados abaixo para gerar o seu comprovante do treinamento e o seu checklist executivo de 7 dias.
-                    </p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Seu Nome Completo:</label>
-                            <input type="text" id="user-name" placeholder="Ex: Carlos Andrade" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Seu Cargo / Empresa:</label>
-                            <input type="text" id="user-role" placeholder="Ex: Analista de Suporte B2B / Key Account" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
-                        </div>
-                    </div>
-
-                    <button onclick="generateCertificate()" class="w-full py-3 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white font-bold rounded-xl text-sm transition shadow-lg shadow-blue-500/20">
-                        Gerar Certificado & Checklist B2B
-                    </button>
-
-                    <!-- Certificate Display Box -->
-                    <div id="certificate-card" class="hidden p-8 bg-slate-900 rounded-2xl border-2 border-dashed border-emerald-500/50 space-y-6 text-center relative overflow-hidden">
-                        <div class="absolute top-0 right-0 p-4">
-                            <span class="text-emerald-400 font-mono text-xs border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 rounded">VALIDADO B2B</span>
-                        </div>
-
-                        <div class="space-y-2">
-                            <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-blue-500 to-emerald-400 flex items-center justify-center text-slate-950 text-2xl font-bold">
-                                <i class="fa-solid fa-award"></i>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-white">CERTIFICADO DE CAPACITAÇÃO</h3>
-                            <p class="text-xs text-slate-400 uppercase tracking-widest">Treinamento de Atendimento a Clientes Corporativos & B2B</p>
-                        </div>
-
-                        <div class="py-4 border-y border-slate-800 space-y-2">
-                            <p class="text-xs text-slate-400">Certificamos que</p>
-                            <h4 id="cert-name" class="text-2xl font-extrabold text-emerald-400">Nome do Participante</h4>
-                            <p id="cert-role" class="text-xs text-slate-300">Analista de Suporte B2B</p>
-                            <p class="text-xs text-slate-400 pt-2">concluiu a capacitação prática em gestão de contas estratégicas, resolução proativa de incidentes e comunicação executiva.</p>
-                        </div>
-<!-- 7-Day Action Plan Section -->
-                        <div class="text-left bg-slate-950/60 p-4 rounded-xl border border-slate-800 space-y-2">
-                            <h5 class="text-xs font-bold text-blue-400 uppercase tracking-wider">Checklist Executivo para os Próximos 7 Dias:</h5>
-                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
-                                <li><strong>Dia 1 & 2:</strong> Mapear o impacto operacional em cada chamado antes de responder ao cliente.</li>
-                                <li><strong>Dia 3 & 4:</strong> Enviar atualizações proativas de SLA em chamados de alta prioridade a cada 2 horas.</li>
-                                <li><strong>Dia 5:</strong> Adequar a linguagem ao perfil do interlocutor (C-Level, TI ou Compras).</li>
-                                <li><strong>Dia 6 & 7:</strong> Anexar relatórios de causa raiz em incidentes normalizados para reforçar a transparência.</li>
-                            </ul>
-                        </div>
-
-                        <div class="flex justify-center space-x-3 pt-2">
-                            <button onclick="window.print()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold transition flex items-center gap-2">
-                                <i class="fa-solid fa-print"></i> Imprimir / Salvar PDF
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-    </div>
-
-    <script>
-        // Track completion status
-        const completedModules = new Set();
-        const totalModules = 5;
-
-        // Exercise Check
-        function checkPeakEnd() {
-            const selected = document.querySelector('input[name="peakend-q"]:checked');
-            const feedback = document.getElementById('peakend-feedback');
-           
-            if (!selected) {
-                feedback.className = "p-3 rounded-xl text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/30";
-                feedback.innerText = "Por favor, selecione uma das opções acima antes de validar.";
-                feedback.classList.remove('hidden');
-                return;
-            }
-
-            if (selected.value === 'correct') {
-                feedback.className = "p-3 rounded-xl text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30";
-                feedback.innerHTML = "<i class='fa-solid fa-check-circle'></i> <strong>Perfeito!</strong> Essa resposta passa total segurança executiva, detalha os prazos, informa as ações tomadas e compromete a equipe com acompanhamento contínuo.";
-            } else {
-                feedback.className = "p-3 rounded-xl text-xs font-medium bg-rose-500/10 text-rose-400 border border-rose-500/30";
-                feedback.innerHTML = "<i class='fa-solid fa-circle-xmark'></i> <strong>Atenção:</strong> Essa resposta é informal demais ou exime a empresa da responsabilidade. Em B2B, o cliente espera transparência e prestação de contas.";
-            }
-            feedback.classList.remove('hidden');
-        }
-
-        // Tab Switch Logic
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(tabId).classList.remove('hidden');
-
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = "tab-btn w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200";
-            });
-
-            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
-            if (activeBtn) {
-                activeBtn.className = "tab-btn w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-3 bg-blue-600/20 text-blue-300 border border-blue-500/30 font-semibold";
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // Module Completion Progress Tracker
-        function markCompleted(modNumber) {
-            completedModules.add(modNumber);
-            const percentage = Math.min(100, Math.round((completedModules.size / totalModules) * 100));
-           
-            document.getElementById('main-progress-bar').style.width = `${percentage}%`;
-            document.getElementById('progress-percentage').innerText = `${percentage}% Concluído`;
-        }
-
-        // Archetype Selector Data
-        const archetypesData = {
-            diretoria: {
-                title: "👔 Estratégia para Atendimento à Diretoria / C-Level",
-                body: `
-                    <div class="space-y-3">
-                        <p><strong class="text-red-400">Como identificar:</strong> Quer respostas em poucas linhas, não lê longos parágrafos e pergunta o tempo estimado para voltar a operar.</p>
-                        <p><strong class="text-emerald-400">O que fazer:</strong> Dê o resumo executivo primeiro. Use tópicos marcadores e apresente o horário exato da próxima atualização.</p>
-                        <p><strong class="text-rose-400">O que EVITAR:</strong> Detalhes técnicos irrelevantes, culpar terceiros ou enviar e-mails longos sem destacar os prazos.</p>
-                        <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 font-mono text-xs text-blue-300">
-                            "Status do Incidente: Serviço restabelecido às 10h12. Causa: Ajuste de banco de dados. Impacto restante: Nenhum. Relatório em anexo."
-                        </div>
-                    </div>
-                `
-            },
-            tecnico: {
-                title: "💻 Estratégia para Atendimento ao Gestor de TI / Técnico",
-                body: `
-                    <div class="space-y-3">
-                        <p><strong class="text-blue-400">Como identificar:</strong> Pede logs de erro, códigos de resposta HTTP, configurações de servidor e detalhes de API.</p>
-                        <p><strong class="text-emerald-400">O que fazer:</strong> Seja ultra-preciso. Forneça os dados técnicos exatos e demonstre que a equipe de engenharia entende a infraestrutura dele.</p>
-                        <p><strong class="text-rose-400">O que EVITAR:</strong> Termos genéricos como "já estamos vendo" ou dar respostas sem fundamentação técnica.</p>
-                        <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 font-mono text-xs text-blue-300">
-                            "Identificamos um bloqueio na porta 443 do endpoint de integração. Atualizamos o certificado SSL e liberamos os IP's 192.168.1.X."
-                        </div>
-                    </div>
-                `
-            },
-            financeiro: {
-                title: "📊 Estratégia para Atendimento a Compras / Financeiro",
-                body: `
-                    <div class="space-y-3">
-                        <p><strong class="text-purple-400">Como identificar:</strong> Questiona prazos de faturamento, dados fiscais da nota, renovações contratuais e reembolsos.</p>
-                        <p><strong class="text-emerald-400">O que fazer:</strong> Responda com clareza documental. Anexe boletos, notas fiscais e cite as cláusulas contratuais correspondentes.</p>
-                        <p><strong class="text-rose-400">O que EVITAR:</strong> Incoerência nos valores ou responder sem verificar o histórico financeiro do contrato.</p>
-                        <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 font-mono text-xs text-blue-300">
-                            "Segue a nota fiscal ajustada referente ao pedido #4092 com vencimento prorrogado conforme acordado no aditivo de contrato."
-                        </div>
-                    </div>
-                `
-            },
-            operacional: {
-                title: "⚙️ Estratégia para Atendimento ao Usuário Chave / Operação",
-                body: `
-                    <div class="space-y-3">
-                        <p><strong class="text-amber-400">Como identificar:</strong> Utiliza o sistema no cotidiano. Sente frustração imediata quando uma tela muda ou trava.</p>
-                        <p><strong class="text-emerald-400">O que fazer:</strong> Seja didático, paciente e forneça tutoriais curtos, prints explicativos ou passo a passo numérico.</p>
-                        <p><strong class="text-rose-400">O que EVITAR:</strong> Usar jargões técnicos difíceis que confundam o usuário em sua rotina de trabalho.</p>
-                        <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 font-mono text-xs text-blue-300">
-                            "Para emitir o relatório no novo formato: 1. Clique na aba 'Vendas'. 2. Selecione 'Exportar em PDF'. 3. Baixe o arquivo."
-                        </div>
-                    </div>
-                `
-            }
-        };
-
-        function selectArchetype(type) {
-            const data = archetypesData[type];
-            if (data) {
-                document.getElementById('arch-title').innerHTML = data.title;
-                document.getElementById('arch-body').innerHTML = data.body;
-            }
-        }
-
-        // Phrase Transformer Data
-        const phrasesData = {
-            "1": {
-                toxic: '"O prazo do contrato para isso é de 48 horas úteis."',
-                toxicReason: "Parece descompromisso com a urgência do negócio do cliente.",
-                positive: '"Entendo a urgência para a sua operação. Já direcionei o caso em caráter prioritário para a equipe técnica e trarei o primeiro status às 16h."',
-                positiveReason: "Mostra senso de dono, alinha prazos intermediários e tranquiliza o gestor.",
-                friction: "85%",
-                label: "Risco Alto (85%) - Gera Desgaste com o Cliente"
-            },
-            "2": {
-                toxic: '"Isso é erro de configuração do lado da sua empresa."',
-                toxicReason: "Coloca a culpa no cliente e cria postura defensiva imediata.",
-                positive: '"Analisamos os registros e identificamos uma divergência de parâmetros na integração. Vamos orientar a sua equipe para ajustar em 5 minutos."',
-                positiveReason: "Diagnostica com clareza e ensina o caminho para a correção sem apontar dedos.",
-                friction: "90%",
-                label: "Risco Extremo (90%) - Perda de Confiança na Solução"
-            },
-            "3": {
-                toxic: '"Nosso suporte não cobre essa funcionalidade."',
-                toxicReason: "Abandona o cliente sem alternativas de solução.",
-                positive: '"Essa demanda específica requer uma customização técnica. Posso conectar você ao nosso time de consultoria ou indicar a documentação complementar."',
-                positiveReason: "Oferece caminhos alternativos viáveis.",
-                friction: "75%",
-                label: "Risco Médio (75%) - Insatisfação com o Atendimento"
-            },
-            "4": {
-                toxic: '"O sistema caiu geral, tem que esperar voltar."',
-                toxicReason: "Transmite amadorismo e falta de controle operacional.",
-                positive: '"Detectamos uma oscilação em nossos servidores às 14h. Nosso time de infraestrutura já ativou os servidores de contingência. Previsão de retorno em 25 minutos."',
-                positiveReason: "Comunica transparência, plano de contingência e estimativa real.",
-                friction: "95%",
-                label: "Risco Máximo (95%) - Ameaça de Cancelamento de Contrato"
-            },
-            "5": {
-                toxic: '"Não posso dar nenhum desconto nem compensação."',
-                toxicReason: "Cria uma barreira rígida sem consultar instâncias superiores.",
-                positive: '"Vou formalizar o registro desse incidente e submeter o relatório à diretoria de contas para analisarmos um crédito proporcional na próxima fatura."',
-                positiveReason: "Demostra que o atendimento advoga a favor do cliente corporativo.",
-                friction: "70%",
-                label: "Risco Médio (70%) - Clima de Impasse Comercial"
-            }
-        };
-
-        function transformPhrase() {
-            const val = document.getElementById('phrase-select').value;
-            const data = phrasesData[val];
-            if (data) {
-                document.getElementById('phrase-toxic').innerText = data.toxic;
-                document.getElementById('phrase-toxic-reason').innerText = data.toxicReason;
-                document.getElementById('phrase-positive').innerText = data.positive;
-                document.getElementById('phrase-positive-reason').innerText = data.positiveReason;
-               
-                const bar = document.getElementById('friction-bar');
-                bar.style.width = data.friction;
-                document.getElementById('friction-label').innerText = data.label;
-            }
-        }
-
-        // Simulator Engine
-        const scenarios = [
-            {
-                id: 1,
-                client: "Roberto Mendes (Diretor de Operações - Grupo Logística)",
-                avatar: "👨‍💼",
-                problem: "Falha na emissão de notas fiscais no sistema durante o encerramento do mês de faturamento da empresa dele.",
-                speech: "Estamos com 40 caminhões parados no pátio sem poder rodar porque a emissão de NFe do sistema de vocês travou! Cada hora parada nos custa R$ 15 mil! Se isso não resolver agora, vou rescindir o contrato!",
-                options: [
-                    {
-                        text: "Seu Roberto, acalme-se. Nosso SLA de atendimento para isso é de até 4 horas. Favor abrir um chamado pelo portal e aguardar.",
-                        impactNPS: -4,
-                        impactCSAT: -50,
-                        impactChurn: 90,
-                        feedback: "❌ Desastre em B2B! Você citou burocracia de SLA enquanto a operação do cliente está parada perdendo dinheiro. A conta foi cancelada."
-                    },
-                    {
-                        text: "Roberto, entendo a gravidade total para a sua frota. Coloquei o seu chamado no topo da fila do nosso time de engenharia e estamos atuando em regime emergencial neste instante. Vou te ligar a cada 20 minutos com o status até liberar as notas.",
-                        impactNPS: +3,
-                        impactCSAT: +30,
-                        impactChurn: -15,
-                        feedback: "✔️ Postura de Parceria B2B! Você acolheu o impacto financeiro, deu prioridade emergencial e estabeleceu acompanhamento constante."
-                    },
-                    {
-                        text: "Analisamos aqui e o problema parece ser no ambiente da Receita Federal, não no nosso sistema.",
-                        impactNPS: -2,
-                        impactCSAT: -20,
-                        impactChurn: 40,
-                        feedback: "⚠️ Transferir a culpa sem ajudar o cliente a encontrar uma alternativa emergencial aumenta a irritação do diretor."
-                    }
-                ]
-            },
-            {
-                id: 2,
-                client: "Aline Castro (Gerente de TI - TechFin Solutions)",
-                avatar: "👩‍💻",
-                problem: "A integração via API de pagamento apresentou instabilidade em 5% das transações.",
-                speech: "Notei que 5% das nossas chamadas de API estão retornando erro 500 desde às 11h. Preciso do diagnóstico técnico do problema e do relatório de mitigação para apresentar ao meu VP de Tecnologia.",
-                options: [
-                    {
-                        text: "O sistema está funcionando normalmente para quase todo mundo, Aline. Deve ter sido algum pico pontual.",
-                        impactNPS: -2,
-                        impactCSAT: -30,
-                        impactChurn: 50,
-                        feedback: "❌ Falta de postura técnica. Desdenhar dos 5% de falha para uma empresa de tecnologia demonstra falta de rigor."
-                    },
-                    {
-                        text: "Aline, confirmamos um pico de latência no servidor secundário às 11h02. Redirecionamos a rota da API para a infraestrutura primária e os erros zeraram às 11h18. Segue o relatório de logs e o plano de ação técnico.",
-                        impactNPS: +3,
-                        impactCSAT: +30,
-                        impactChurn: -20,
-                        feedback: "✔️ Excelente atendimento técnico B2B! Resposta com horários, diagnóstico exato, logs e providências executadas."
-                    }
-                ]
-            }
-        ];
-
-        let currentScenarioIndex = 0;
-
-        function renderScenario() {
-            const sc = scenarios[currentScenarioIndex];
-            const box = document.getElementById('sim-scenario-box');
-
-            if (!sc) {
-                box.innerHTML = `
-                    <div class="text-center py-8 space-y-3">
-                        <div class="text-4xl">🏢</div>
-                        <h3 class="text-xl font-bold text-emerald-400">Simulação B2B Concluída com Sucesso!</h3>
-                        <p class="text-xs text-slate-300">Você demonstrou alta capacidade de gestão de crises corporativas e proteção de contas.</p>
-                        <button onclick="currentScenarioIndex=0; renderScenario();" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">Reiniciar Simulação</button>
-                    </div>
-                `;
-                return;
-            }
-
-            let optionsHtml = '';
-            sc.options.forEach((opt, idx) => {
-                optionsHtml += `
-                    <button onclick="chooseOption(${idx})" class="w-full text-left p-4 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-blue-500/50 hover:bg-slate-800/40 transition space-y-1">
-                        <span class="text-xs font-bold text-blue-400 block">Opção ${idx + 1}:</span>
-                        <p class="text-xs text-slate-200">${opt.text}</p>
-                    </button>
-                `;
-            });
-
-            box.innerHTML = `
-                <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 space-y-3">
-                    <div class="flex items-center space-x-3">
-                        <div class="text-3xl">${sc.avatar}</div>
-                        <div>
-                            <h4 class="font-bold text-white text-sm">${sc.client}</h4>
-                            <p class="text-[11px] text-slate-400">${sc.problem}</p>
-                        </div>
-                    </div>
-                    <div class="p-3 bg-rose-950/20 border border-rose-500/20 rounded-lg text-rose-200 text-xs italic">
-                        "${sc.speech}"
-                    </div>
-                </div>
-
-                <div class="space-y-2">
-                    <span class="text-xs font-semibold text-slate-400 block">Escolha sua conduta como Especialista B2B:</span>
-                    ${optionsHtml}
-                </div>
-
-                <div id="sim-feedback" class="hidden p-4 rounded-xl text-xs font-medium space-y-2"></div>
-            `;
-        }
-
-        function chooseOption(optIndex) {
-            const sc = scenarios[currentScenarioIndex];
-            const opt = sc.options[optIndex];
-            const fb = document.getElementById('sim-feedback');
-
-            fb.className = "p-4 rounded-xl text-xs font-medium bg-slate-900 border border-slate-700 text-slate-200 space-y-2";
-            fb.innerHTML = `
-                <div>${opt.feedback}</div>
-                <button onclick="nextScenario()" class="mt-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold">
-                    Próximo Caso B2B
-                </button>
-            `;
-            fb.classList.remove('hidden');
-        }
-
-        function nextScenario() {
-            currentScenarioIndex++;
-            renderScenario();
-        }
-
-        // Calculator Logic
-        function calculateCXImpact() {
-            const ticket = parseFloat(document.getElementById('calc-ticket').value) || 0;
-            const months = parseFloat(document.getElementById('calc-months').value) || 0;
-            const saved = parseFloat(document.getElementById('calc-saved').value) || 0;
-
-            const ltv = ticket * months;
-            const annual = ltv * saved * 12;
-
-            document.getElementById('res-ltv').innerText = `R$ ${ltv.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
-            document.getElementById('res-annual').innerText = `R$ ${annual.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
-        }
-
-        // Certificate Generator Logic
-        function generateCertificate() {
-            const name = document.getElementById('user-name').value.trim();
-            const role = document.getElementById('user-role').value.trim();
-
-            if (!name) {
-                alert('Por favor, digite seu nome completo para gerar o certificado.');
-                return;
-            }
-
-            document.getElementById('cert-name').innerText = name;
-            document.getElementById('cert-role').innerText = role || 'Analista de Suporte B2B';
-            document.getElementById('certificate-card').classList.remove('hidden');
-
-            markCompleted(6);
-            document.getElementById('certificate-card').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Initialize App
-        window.onload = function() {
-            renderScenario();
-            calculateCXImpact();
-        };
-    </script>
+<body>
+<button class="tg" id="tg" aria-label="Alternar tema">Tema</button>
+<div class="app">
+<aside>
+ <div class="brand">Atendimento B2B<small>Gestão de contas corporativas</small></div>
+ <nav id="nav" aria-label="Módulos"></nav>
+ <div class="prog"><span id="pt">0 de 6 módulos concluídos</span><div class="bar"><b id="pb"></b></div></div>
+</aside>
+<main id="main"></main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), brl=n=>"R$ "+Math.round(n).toLocaleString("pt-BR");
+const TITLES=["Postura executiva","Perfis de decisores","Comunicação","Simulador de crise","Retenção e receita","Plano de ação"];
+const done=new Set(); let cur=0, simScore=null;
+
+/* ---------- conteúdo ---------- */
+const RULES=[
+ ["Entenda o impacto","Avalie quantas pessoas e processos do cliente pararam. Em B2B, tempo parado é prejuízo direto.","Aguarde o prazo padrão do suporte.","Qual operação está parada e quanto custa cada hora?"],
+ ["Seja transparente","Atualize o cliente antes que ele pergunte. Sem notícia, o gestor assume o pior.","","Sua solicitação está na engenharia. Retorno em 1 hora."],
+ ["Feche com causa raiz","Grandes empresas precisam saber o que aconteceu e o que impede que volte a acontecer.","","Tudo resolvido. Segue o resumo do plano corretivo."]];
+const ROLES={
+ "C-level":{id:"Quer respostas curtas e pergunta quanto tempo falta para voltar a operar.",do:"Resumo executivo primeiro, depois tópicos e o horário exato da próxima atualização.",no:"Detalhe técnico irrelevante, culpar terceiros, e-mail longo sem prazo.",ex:"Serviço restabelecido às 10h12. Causa: ajuste de banco de dados. Impacto restante: nenhum. Relatório em anexo."},
+ "TI e técnico":{id:"Pede logs, códigos HTTP, configurações de servidor e detalhes de API.",do:"Ser preciso. Dar dados exatos e mostrar que a engenharia entende a infraestrutura dele.",no:"Frases vagas como “já estamos vendo” ou respostas sem base técnica.",ex:"Identificamos bloqueio na porta 443 do endpoint de integração. Renovamos o certificado SSL e liberamos o range de IPs informado."},
+ "Compras e financeiro":{id:"Questiona prazos de faturamento, dados fiscais, renovação e reembolso.",do:"Responder com documentos: boleto, nota fiscal e a cláusula contratual correspondente.",no:"Valores incoerentes ou responder sem checar o histórico financeiro do contrato.",ex:"Segue a nota fiscal ajustada do pedido #4092, com vencimento prorrogado conforme o aditivo contratual."},
+ "Usuário-chave":{id:"Usa a ferramenta todo dia e sente na hora quando uma tela muda ou trava.",do:"Ser didático e paciente, com passo a passo numerado ou prints curtos.",no:"Jargão técnico que atrapalha a rotina de quem só quer terminar o trabalho.",ex:"Para emitir o relatório: 1. Abra a aba Vendas. 2. Clique em Exportar PDF. 3. Baixe o arquivo."}};
+const PH=[
+ ["O prazo do contrato para isso é de 48 horas úteis.","Soa como descompromisso com a urgência do cliente.","Entendo a urgência para a sua operação. Já direcionei o caso, em caráter prioritário, para a equipe técnica e trago o primeiro status às 16h.","Mostra senso de dono, marca prazos intermediários e tranquiliza o gestor.",85],
+ ["Isso é erro de configuração do lado da sua empresa.","Joga a culpa no cliente e gera postura defensiva.","Analisamos os registros e achamos uma divergência de parâmetros na integração. Orientamos sua equipe a ajustar em 5 minutos.","Diagnostica com clareza e ensina o caminho sem apontar dedos.",90],
+ ["Nosso suporte não cobre essa funcionalidade.","Deixa o cliente sem alternativa.","Essa demanda pede uma customização. Posso conectar você ao time de consultoria ou enviar a documentação complementar.","Abre caminhos viáveis em vez de fechar a porta.",75],
+ ["O sistema caiu geral, tem que esperar voltar.","Transmite amadorismo e falta de controle.","Detectamos uma oscilação nos servidores às 14h. A infraestrutura já ativou a contingência e a previsão de retorno é de 25 minutos.","Traz transparência, plano de contingência e estimativa real.",95],
+ ["Não posso dar nenhum desconto nem compensação.","Cria uma barreira sem consultar quem decide.","Vou formalizar o incidente e levar o relatório à diretoria de contas para avaliarmos um crédito proporcional na próxima fatura.","Mostra que você defende o cliente dentro da empresa.",70]];
+
+/* ---------- simulador: dados ---------- */
+const SC=[
+ {n:"Roberto Mendes",r:"Diretor de operações, Grupo Logística",inc:"Emissão de NF-e travada no fechamento do mês",rate:15000,mrr:18000,
+  rounds:[
+  {m:"Tenho 40 caminhões parados no pátio porque a emissão de NF-e travou. Cada hora parada me custa R$ 15 mil. Se não resolver agora, rescindo o contrato.",o:[
+   [0,"Seu Roberto, nosso SLA para esse tipo de chamado é de até 4 horas. Abra um chamado no portal e aguarde.","Quatro horas são R$ 60 mil. Passe para alguém com autoridade."],
+   [1,"Estamos vendo. O problema parece ser da Receita Federal, não do nosso sistema.","E o que eu faço com os caminhões enquanto isso? Preciso de alternativa."],
+   [2,"Roberto, entendi: 40 caminhões parados, R$ 15 mil por hora. Coloquei seu caso no topo da engenharia, em regime emergencial. Ligo em 20 minutos com status.","Ok. Preciso de algo concreto antes disso. Qual é a causa?"]]},
+  {m:"Qual foi a causa e quando volto a emitir?",o:[
+   [0,"Foi falha de terceiros. Não temos como estimar prazo.","Chega. Vou acionar o jurídico."],
+   [1,"Previsão de normalização em breve, sem horário fechado. Te aviso.","“Em breve” não serve. Vou levar isso ao meu diretor financeiro."],
+   [2,"A fila de assinatura digital travou após a atualização de ontem. Reiniciamos o serviço e a emissão volta em 15 minutos. Já liberei a contingência para os caminhões saírem agora. O relatório de causa raiz chega hoje.","Caminhões saindo. Obrigado pela agilidade. Mantenho o contrato."]]}]},
+ {n:"Aline Castro",r:"Gerente de TI, TechFin Solutions",inc:"Instabilidade na API de pagamento (erro 500 em 5% das chamadas)",rate:4000,mrr:9000,
+  rounds:[
+  {m:"5% das nossas chamadas de API retornam erro 500 desde as 11h. Preciso do diagnóstico técnico e do relatório de mitigação para meu VP.",o:[
+   [0,"Está normal para quase todo mundo, Aline. Deve ter sido um pico pontual.","5% de falha em pagamento não é pontual. Quero um engenheiro agora."],
+   [1,"Estamos analisando os logs e retornamos assim que possível.","Preciso de um horário. Meu VP me cobra em uma hora."],
+   [2,"Aline, houve pico de latência no servidor secundário às 11h02. Redirecionamos a rota para a infraestrutura primária e os erros zeraram às 11h18. Seguem logs e plano de ação.","Os logs batem com o que vi. Falta saber como evitar que se repita."]]},
+  {m:"Preciso levar uma ação preventiva para a reunião das 15h. O que vocês vão fazer?",o:[
+   [0,"Isso é decisão de engenharia. Não consigo prometer nada.","Então vou pedir uma revisão do contrato."],
+   [1,"Vamos melhorar a infraestrutura nas próximas semanas.","Sem prazo e sem escopo não consigo apresentar isso."],
+   [2,"Vamos incluir health check e failover automático no secundário em 7 dias. O relatório de causa raiz chega até as 14h para você levar à reunião.","Perfeito, é exatamente o que meu VP precisa ouvir."]]}]}];
+
+/* ---------- render ---------- */
+const M=[];
+M[0]=()=>`<h2>Parceria de negócio, não só suporte</h2><p class="lead">Quando uma empresa contrata sua solução, um problema não afeta uma pessoa: afeta operação, meta e equipe. Você atua como consultor da solução.</p>
+${RULES.map(r=>`<div class="rule"><div><h3>${r[0]}</h3><p>${r[1]}</p></div><div>${r[2]?`<div class="q n">Evite: ${r[2]}</div>`:""}<div class="q y">Use: ${r[3]}</div></div></div>`).join("")}
+<div class="box" style="margin-top:36px"><h3>Caso prático</h3><p style="color:var(--mut)">O sistema de um diretor de operações ficou fora do ar por 30 minutos. Como você encerra o atendimento depois de normalizar?</p>
+<div id="ex1">${[["Tudo voltou ao ar. Pode testar de novo e, qualquer coisa, avisa.","n"],["Confirmamos a normalização total às 14h15. A infraestrutura aplicou a correção necessária e vamos monitorar a conta nas próximas 4 horas. Envio o relatório técnico por e-mail.","y"],["Foi uma oscilação na nuvem que não depende da gente, mas já resolvemos. Desculpe o inconveniente.","n"]].map(o=>`<button class="opt" data-k="${o[1]}">${o[0]}</button>`).join("")}</div>
+<div class="fb" id="fb1"></div></div>`;
+M[1]=()=>`<h2>Quem é o seu cliente dentro da empresa?</h2><p class="lead">Na mesma conta você fala com papéis diferentes. Mude a linguagem conforme quem está do outro lado.</p>
+<div class="seg" role="tablist">${Object.keys(ROLES).map((k,i)=>`<button role="tab" aria-selected="${!i}" data-r="${k}">${k}</button>`).join("")}</div><div class="box pane" id="pane"></div>`;
+M[2]=()=>`<h2>Respostas que passam credibilidade</h2><p class="lead">Resposta burocrática irrita cliente corporativo. Escolha uma frase comum de suporte e veja como reescrevê-la.</p>
+<div class="box"><label for="ps">Resposta comum no suporte</label><select id="ps">${PH.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("")}</select>
+<div class="cmp"><div style="background:var(--bad-s);color:var(--bad)"><b>Passiva</b><p id="pt1" style="margin-top:8px"></p><small id="pr1"></small></div><div style="background:var(--ok-s);color:var(--ok)"><b>Executiva</b><p id="pt2" style="margin-top:8px"></p><small id="pr2"></small></div></div>
+<div class="risk"><span id="rk"></span><div class="meter"><b id="rb"></b></div></div></div>`;
+M[3]=()=>`<h2>Plantão de crise</h2><p class="lead">Simulação em tempo real. O relógio corre, o cliente perde dinheiro a cada segundo e você tem 20 segundos por resposta.</p><div class="war" id="war"></div>`;
+M[4]=()=>`<h2>Quanto vale reter uma conta</h2><p class="lead">Perder um cliente corporativo custa dezenas de milhares de reais. Veja quanto o seu atendimento preserva.</p>
+<div class="box"><div class="grid3">${[["Mensalidade da conta (R$)","t",3500],["Contrato médio (meses)","m",24],["Contas preservadas por mês","s",2]].map(f=>`<div><label for="c${f[1]}">${f[0]}</label><input type="number" min="0" id="c${f[1]}" value="${f[2]}"></div>`).join("")}</div></div>
+<div class="grid3" style="grid-template-columns:1fr 1fr;margin-top:16px"><div class="box"><span style="color:var(--mut);font-size:14px">Valor de um contrato retido</span><div class="big" id="ltv"></div></div><div class="box" style="background:var(--acc-s)"><span style="color:var(--mut);font-size:14px">Receita contratada preservada em 12 meses</span><div class="big" style="color:var(--acc)" id="arr"></div></div></div>`;
+M[5]=()=>`<h2>Plano de ação e certificado</h2><p class="lead">Informe seus dados para gerar o certificado e o checklist executivo dos próximos 7 dias.</p>
+<div class="box"><div class="grid3" style="grid-template-columns:1fr 1fr"><div><label for="un">Nome completo</label><input type="text" id="un" placeholder="Carlos Andrade"></div><div><label for="ur">Cargo e empresa</label><input type="text" id="ur" placeholder="Key Account, Empresa X"></div></div><div class="fb n" id="fb6" style="margin-top:12px">Digite seu nome para gerar o certificado.</div><button class="btn" id="gen" style="margin-top:16px">Gerar certificado</button></div>
+<div class="cert" id="cert"><div style="color:var(--mut);font-size:14px">Certificado de capacitação em atendimento B2B</div><p style="margin-top:20px">Certificamos que</p><h4 id="cn"></h4><div id="cr" style="color:var(--mut)"></div><p style="max-width:48ch;margin:18px auto 0">concluiu a capacitação em gestão de contas estratégicas, resolução proativa de incidentes e comunicação executiva.</p><div id="csc" style="margin-top:14px;font-weight:600"></div>
+<ul>${["Dias 1 e 2: mapear o impacto operacional de cada chamado antes de responder.","Dias 3 e 4: enviar atualização de SLA a cada 2 horas nos chamados de alta prioridade.","Dia 5: adaptar a linguagem ao perfil de quem está do outro lado.","Dias 6 e 7: anexar relatório de causa raiz aos incidentes normalizados."].map(t=>`<li><input type="checkbox" aria-label="${t}"><span>${t}</span></li>`).join("")}</ul>
+<p style="color:var(--mut);font-size:13px;margin-top:20px">Para salvar em PDF, use Exportar → PDF no topo da página.</p></div>`;
+
+function build(){
+ $("#nav").innerHTML=TITLES.map((t,i)=>`<button data-i="${i}"><i>${i+1}</i><span>${t}</span></button>`).join("");
+ $("#main").innerHTML=TITLES.map((t,i)=>`<section class="mod" id="m${i}">${M[i]()}<div class="next">${i<5?`<button class="btn g" data-n="${i}">${i==3?"Seguir para retenção":"Concluir módulo"}</button>`:""}</div></section>`).join("");
+ show(0);bind();
+}
+function show(i){cur=i;document.querySelectorAll(".mod").forEach((e,k)=>e.classList.toggle("on",k==i));
+ document.querySelectorAll("#nav button").forEach((b,k)=>{b.setAttribute("aria-current",k==i);b.classList.toggle("done",done.has(k));b.firstChild.textContent=done.has(k)?"✓":k+1});
+ const p=Math.round(done.size/6*100);$("#pb").style.width=p+"%";$("#pt").textContent=done.size+" de 6 módulos concluídos";scrollTo({top:0,behavior:"smooth"});
+ if(i==5)done.add(5),document.querySelector("#nav button:last-child").classList.add("done")}
+
+/* ---------- interações ---------- */
+function bind(){
+ $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)};
+ document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{done.add(+b.dataset.n);show(+b.dataset.n+1)});
+ $("#ex1").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const ok=b.dataset.k=="y",f=$("#fb1");f.className="fb show "+(ok?"y":"n");
+  f.textContent=ok?"Correto. A resposta traz horário, ação executada, monitoramento e o relatório que será enviado.":"Ainda falta algo. Ou está informal demais, ou tira a responsabilidade da empresa. Em B2B o cliente espera transparência e prestação de contas."};
+ const pane=k=>{const r=ROLES[k];$("#pane").innerHTML=`<dl><dt>Como identificar</dt><dd>${r.id}</dd><dt>O que fazer</dt><dd>${r.do}</dd><dt>O que evitar</dt><dd>${r.no}</dd></dl><div class="ex">${r.ex}</div>`};
+ pane("C-level");document.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-selected",x==b));pane(b.dataset.r)};
+ const tr=()=>{const p=PH[$("#ps").value];$("#pt1").textContent="“"+p[0]+"”";$("#pr1").textContent=p[1];$("#pt2").textContent="“"+p[2]+"”";$("#pr2").textContent=p[3];
+  $("#rk").textContent="Risco de desgaste com a resposta passiva: "+p[4]+"%. Com a executiva: 15%.";$("#rb").style.width=p[4]+"%";setTimeout(()=>{$("#rb").style.width="15%";$("#rb").style.background="var(--ok)"},1400);$("#rb").style.background="var(--bad)"};
+ $("#ps").onchange=tr;tr();
+ const calc=()=>{const t=+$("#ct").value||0,m=+$("#cm").value||0,s=+$("#cs").value||0,l=t*m;$("#ltv").textContent=brl(l);$("#arr").textContent=brl(l*s*12)};
+ ["#ct","#cm","#cs"].forEach(s=>$(s).oninput=calc);calc();
+ $("#gen").onclick=()=>{const n=$("#un").value.trim();if(!n){$("#fb6").classList.add("show");return}$("#fb6").classList.remove("show");
+  $("#cn").textContent=n;$("#cr").textContent=$("#ur").value.trim()||"Analista de suporte B2B";
+  $("#csc").textContent=simScore==null?"":"Saúde média das contas no plantão de crise: "+simScore+"%";$("#cert").classList.add("show");$("#cert").scrollIntoView({behavior:"smooth"})};
+ $("#tg").onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dark?"light":"dark"};
+ cover();
+}
+
+/* ---------- motor do plantão ---------- */
+let S;
+function cover(){$("#war").innerHTML=`<div class="cover"><h3>Duas contas em crise. O relógio já está correndo.</h3><p>Cada resposta ruim aumenta o prejuízo do cliente e derruba a saúde do contrato. Respostas boas reduzem o prejuízo por hora. Se você demorar mais de 20 segundos, o cliente fica sem resposta.</p><button class="btn" id="go">Iniciar plantão</button></div>`;$("#go").onclick=start}
+function start(){S={i:0,health:[],burn:[],lost:0};play()}
+function play(){const c=SC[S.i];S.r=0;S.h=100;S.rate=c.rate;S.cost=0;S.min=0;S.t0=[14,0];
+ $("#war").innerHTML=`<div class="hud"><div><span>Horário</span><b id="clk">14:00</b></div><div><span>Prejuízo do cliente</span><b id="burn">R$ 0</b></div><div><span>Saúde do contrato</span><b id="hp">100%</b><div class="hbar"><i id="hb" style="width:100%"></i></div></div></div>
+ <div class="who"><span class="live"></span><div><b>${c.n}</b><em>${c.r} · ${c.inc}</em></div></div><div class="tbar"><i id="tb"></i></div><div class="chat" id="chat"></div><div class="reply" id="reply"></div>`;
+ clearInterval(S.tick);S.tick=setInterval(tick,250);msg("s","Chamado aberto. O cliente está na linha.");setTimeout(()=>ask(),600)}
+function tick(){S.min+=.25;S.cost+=S.rate/60*.25;const t=840+Math.floor(S.min);$("#clk").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");$("#burn").textContent=brl(S.cost);
+ if(S.dl){const left=Math.max(0,(S.dl-Date.now())/20000);$("#tb").style.width=left*100+"%";if(!left){S.dl=0;answer(null)}}}
+function msg(k,t){const c=$("#chat");c.insertAdjacentHTML("beforeend",`<div class="m ${k}">${t}</div>`);c.scrollTop=c.scrollHeight}
+function ask(){const rd=SC[S.i].rounds[S.r];msg("c",rd.m);$("#reply").innerHTML=rd.o.map((o,k)=>`<button class="opt" data-k="${k}">${o[1]}</button>`).join("");
+ $("#reply").onclick=e=>{const b=e.target.closest(".opt");if(b)answer(+b.dataset.k)};S.dl=Date.now()+20000}
+function hp(v){S.h=Math.max(0,Math.min(100,S.h+v));$("#hp").textContent=S.h+"%";const b=$("#hb");b.style.width=S.h+"%";b.style.background=S.h>60?"#37c690":S.h>35?"#e0a94a":"#ff6a50"}
+function answer(k){S.dl=0;$("#reply").innerHTML="";const rd=SC[S.i].rounds[S.r];let q,rep;
+ if(k==null){q=0;msg("s","Você demorou a responder.");hp(-25);S.rate*=1.4;rep="Estou esperando há minutos. Isso é inaceitável."}
+ else{const o=rd.o[k];q=o[0];msg("u",o[1]);hp(q==2?0:q==1?-12:-35);S.rate*=q==2?.45:q==1?1:1.3;rep=o[2]}
+ msg("c",`<span class="typing"><i></i><i></i><i></i></span>`);const last=$("#chat").lastChild;
+ setTimeout(()=>{last.innerHTML=rep;S.r++;
+  if(S.r<SC[S.i].rounds.length)setTimeout(ask,900);
+  else{if(q==2)S.rate=0;setTimeout(endCase,1400)}},1300+Math.random()*600)}
+function endCase(){clearInterval(S.tick);const c=SC[S.i];S.health.push(S.h);S.burn.push(S.cost);msg("s",S.h>=50?"Conta mantida.":"Conta em risco de cancelamento.");
+ $("#reply").innerHTML=`<button class="btn" id="nx">${S.i<SC.length-1?"Próximo caso":"Ver relatório final"}</button>`;$("#nx").onclick=()=>{S.i++;S.i<SC.length?play():report()}}
+function report(){const avg=Math.round(S.health.reduce((a,b)=>a+b)/S.health.length),saved=SC.reduce((a,c,i)=>a+(S.health[i]>=50?c.mrr*12:0),0),tot=S.burn.reduce((a,b)=>a+b);simScore=avg;
+ const v=avg>=80?"Gestão de nível sênior":avg>=50?"Boa condução, com pontos a refinar":"Contas perdidas. Revise os módulos 1 a 3 e tente de novo";
+ $("#war").innerHTML=`<div class="res"><h3 style="font-size:28px">${v}</h3><table>${SC.map((c,i)=>`<tr><td>${c.n}</td><td>${S.health[i]>=50?"Mantida":"Cancelada"}, saúde ${S.health[i]}%</td></tr><tr><td style="color:#8a98b3;font-size:13px">Prejuízo acumulado do cliente</td><td style="color:#ff6a50">${brl(S.burn[i])}</td></tr>`).join("")}<tr><td><b>Receita anual preservada</b></td><td><b style="color:#37c690">${brl(saved)}</b></td></tr><tr><td>Prejuízo total dos clientes</td><td>${brl(tot)}</td></tr></table><button class="btn" id="rt">Jogar de novo</button></div>`;$("#rt").onclick=start}
+
+build();
+</script>
 </body>
-</html> 
+</html>
